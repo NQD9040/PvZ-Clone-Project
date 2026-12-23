@@ -7,6 +7,7 @@ public class DefensePlant : Plant
     private Animator animator;
     private float cHealth;
     private float timer;
+    private float HealHP = 0.25f;
     // this type of plant just have a large HP and some special ability, so we can just use the base class and add some new functions
     void Start()
     {
@@ -18,7 +19,8 @@ public class DefensePlant : Plant
     void Update()
     {
         timer += Time.deltaTime;
-        if (timer >= defensePlantData.healRate)
+        float healthPercentage = health / data.maxHealth;
+        if (timer >= defensePlantData.healRate && healthPercentage <= HealHP)
         {
             Heal(data.maxHealth * defensePlantData.healPercentage);
             timer = 0f;
